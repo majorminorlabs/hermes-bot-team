@@ -18,7 +18,6 @@ ROLES = {
     'research': 'web,skills',
     'voice': 'web,todo',
 }
-LEADS = ('operations', 'builder')
 ROUTES = {
     'operations': ('editor', 'builder', 'research'),
     'builder': ('editor', 'research'),
@@ -61,9 +60,9 @@ def main():
     ask = commands.add_parser('ask')
     ask.add_argument('home', type=Path)
     ask.add_argument('role', choices=ROLES)
-    code = commands.add_parser('codex')
-    code.add_argument('role', choices=LEADS)
-    code.add_argument('project', type=Path)
+    forward = commands.add_parser('forward')
+    forward.add_argument('project', type=Path)
+    forward.add_argument('command', nargs=argparse.REMAINDER)
     args = parser.parse_args()
     if args.action == 'routes':
         for role in ROLES:
@@ -71,15 +70,17 @@ def main():
         return
     if args.action == 'install':
         install(args.home.expanduser().absolute())
-        print('Created eight profiles. Configure a provider before chatting.')
+        print('Created eight profiles. Complete your local Hermes setup before chatting.')
         return
     prompt = sys.stdin.read()
     if not prompt.strip():
         raise ValueError('Supply the request on standard input.')
-    if args.action == 'codex':
+    if args.action == 'forward':
         # Operator entry point only. Never expose this as an inbound webhook.
-        cmd = ['codex', 'exec', '--cd', str(args.project.resolve(strict=True)), '-']
-        return subprocess.run(cmd, input=prompt, text=True).returncode
+        if not args.command:
+            parser.error('Specify a trusted program that reads standard input.')
+        return subprocess.run(args.command, cwd=args.project.resolve(strict=True),
+                              input=prompt, text=True).returncode
     home = args.home.expanduser().resolve() / 'profiles' / args.role
     if not (home / 'config.yaml').is_file():
         raise ValueError('Install the team first.')

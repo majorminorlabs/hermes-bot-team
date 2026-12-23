@@ -2,7 +2,7 @@
 
 Eight local [Hermes Agent](https://github.com/NousResearch/hermes-agent) profiles sharing one small handoff plugin. Ask Operations for a release note and it can send the facts to Editor, wait for the draft and bring the answer back into the same conversation.
 
-This is a portable edition of a working team. It includes the role prompts, tool choices, handoff code and a verification skill. The example business, household and publishing workflows start with fictional data. Bring your own model and integrations.
+This is a portable edition of a working team. It includes the role prompts, tool choices, handoff code and a verification skill. The example business, household and publishing workflows start with fictional data. Every role works with the same Hermes setup. No role has a preferred model or provider.
 
 ## Try it without an account
 
@@ -13,7 +13,7 @@ python3 team.py routes
 python3 -B tests/check.py
 ```
 
-The tests use temporary files and simulated model and Codex replies. They need no API keys, network calls or third-party Python packages.
+The tests use temporary files and simulated replies. They need no API keys, network calls or third-party Python packages.
 
 ## Run a real handoff
 
@@ -52,21 +52,20 @@ For an interactive conversation run `HERMES_HOME="$team/profiles/operations" her
 | [Research](profiles/research/SOUL.md) | Public sources and evidence checks | Replies directly |
 | [Voice](profiles/voice/SOUL.md) | Short spoken answers | Replies directly |
 
-## Optional Codex CLI
+## Optional local command
 
-On a machine where you already use Codex, send a request from your own shell. Choose either `builder` or `operations` and an explicit project directory.
+From your own shell you can forward a brief to any trusted program that reads standard input. This example echoes the brief in the current directory.
 
 ```sh
-printf '%s\n' 'Explain the tests in this project. Make no changes.' |
-  python3 team.py codex builder ./example-project
+printf '%s\n' 'Check the sample brief.' | python3 team.py forward . cat
 ```
 
-Replace the example directory first. This runs `codex exec` with your normal Codex settings and forwards stdin unchanged. It is a manual operator command. No agent gets an unattended Codex credential or inbound execution service. The two role names select a workflow, not an authentication mechanism.
+Replace `cat` with the program and arguments you choose. This runs under your account with your environment. Never use an untrusted command. No role uses this shortcut automatically.
 
 ## Customize privately
 
 - Edit the installed profile's `SOUL.md` for voice and duties. The root [SOUL.md](SOUL.md) is the common writing sample. Each installed prompt stands alone.
-- The installer combines [config.yaml](config.yaml) with toolsets and routing from [team.py](team.py). Add your model, image service, web provider and other connectors only in your private homes. The [environment example](.env.example) is optional.
+- The installer combines [config.yaml](config.yaml) with toolsets and routing from [team.py](team.py). Configure optional integrations only in your private homes. The [environment example](.env.example) is optional.
 - These profiles share the operating-system user. A separate Hermes home does **not** isolate shell access, environment variables or files. Builder can run commands. Start in a disposable project with a minimal environment. Keep this setup private to trusted operators.
 - Review [architecture and boundaries](ARCHITECTURE.md) before connecting email, a database or publishing. Nothing in this archive connects to a live business, site or personal account.
 
@@ -76,4 +75,4 @@ Run `python3 -B tests/check.py --hermes` with a Python interpreter that can impo
 
 Run `python3 package.py ../hermes-bot-team.zip` with a new output path. The script packages only entries listed in [.gitignore](.gitignore) and prints a SHA-256 checksum. Review every selected file and scan the extracted archive for secrets before sharing. Keep private changes in the installed homes.
 
-[MIT license](LICENSE) · Adapted from the portable Hermes Config starter. Hermes Agent and Codex are installed independently.
+[MIT license](LICENSE) · Adapted from the portable Hermes Config starter. Install Hermes Agent separately.

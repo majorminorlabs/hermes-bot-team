@@ -71,25 +71,18 @@ print(Path(os.environ['HERMES_HOME']).name + ' received ' + sys.stdin.read())
                 handler = runpy.run_path(str(plugin))['handoff']
                 for dest in team.ROUTES[role]:
                     check_reply(handler, dest)
-                for dest in ['../editor', 'codex', role]:
+                for dest in ['../editor', 'unknown', role]:
                     assert 'error' in json.loads(handler({'to':dest, 'brief':'no'}))
         if '--hermes' in sys.argv:
             subprocess.run([sys.executable, '-B', __file__, '--role', role],
                            env=dict(os.environ, HERMES_HOME=str(profile)), cwd=root, check=True)
     cmd = [sys.executable, str(ROOT / 'team.py')]
     assert subprocess.check_output(cmd+['ask', str(home), 'voice'], input=b'hello') == b'voice received hello\n'
-    fake = root / 'codex'
-    fake.write_text("""#!/usr/bin/env python3
-import sys
-assert sys.argv[1:3]==['exec','--cd'] and sys.argv[4:]==['-']
-sys.stdout.buffer.write(sys.stdin.buffer.read())
-""")
-    fake.chmod(0o700)
-    env = dict(os.environ, PATH=str(root) + os.pathsep + os.environ['PATH'])
-    for role in team.ROLES:
-        p = subprocess.run(cmd+['codex',role,str(root)],input=b'check $HOME\n',env=env,capture_output=True)
-        assert (p.returncode == 0 and p.stdout == b'check $HOME\n') if role in team.LEADS else p.returncode == 2
-    print('Offline checks passed. Model replies and Codex are simulated.')
+    p = subprocess.run(cmd+['forward', str(root), sys.executable, '-c',
+                             'import sys; sys.stdout.buffer.write(sys.stdin.buffer.read())'],
+                       input=b'check $HOME\n', capture_output=True, check=True)
+    assert p.stdout == b'check $HOME\n'
+    print('Offline checks passed. Replies are simulated.')
 
 
 if __name__ == '__main__':

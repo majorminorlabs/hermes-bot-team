@@ -33,7 +33,7 @@ def handoff(args, **kwargs):
     except (OSError, subprocess.TimeoutExpired):
         return json.dumps({'error': 'Launch failed or timed out. Check progress before retrying.'})
     if child.returncode or not child.stdout.strip():
-        return json.dumps({'error': 'No usable reply. Check the recipient model and CLI.',
+        return json.dumps({'error': 'No usable reply. Check the recipient setup and CLI.',
                            'exit': child.returncode})
     return json.dumps({'from': role, 'reply': child.stdout.strip()})
 
