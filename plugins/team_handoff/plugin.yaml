@@ -1,0 +1,5 @@
+name: team_handoff
+version: "1.0.0"
+description: Send one brief to a local teammate and return their reply.
+provides_tools:
+  - team_handoff

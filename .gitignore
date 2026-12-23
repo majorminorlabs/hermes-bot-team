@@ -1,0 +1,25 @@
+# Deliberately list every distributable file.
+*
+!*/
+!/.gitignore
+!/.env.example
+!/LICENSE
+!/README.md
+!/ARCHITECTURE.md
+!/SOUL.md
+!/config.yaml
+!/team.py
+!/package.py
+!/examples/briefs.md
+!/tests/check.py
+!/skills/verify-work/SKILL.md
+!/plugins/team_handoff/__init__.py
+!/plugins/team_handoff/plugin.yaml
+!/profiles/builder/SOUL.md
+!/profiles/operations/SOUL.md
+!/profiles/editor/SOUL.md
+!/profiles/business/SOUL.md
+!/profiles/household/SOUL.md
+!/profiles/social/SOUL.md
+!/profiles/voice/SOUL.md
+!/profiles/research/SOUL.md
