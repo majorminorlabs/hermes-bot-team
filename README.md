@@ -2,7 +2,21 @@
 
 Eight local [Hermes Agent](https://github.com/NousResearch/hermes-agent) profiles sharing one small handoff plugin. Ask Operations for a release note and it can send the facts to Editor, wait for the draft and bring the answer back into the same conversation.
 
-This is a portable edition of a working team. It includes the role prompts, tool choices, handoff code and a verification skill. The example business, household and publishing workflows start with fictional data. Every role works with the same Hermes setup. No role has a preferred model or provider.
+I use this pattern when I'm already talking to Builder and want Editor to write up what we just fixed. Builder sends a brief, Editor replies, and I stay in the original chat. If Builder leaves out a detail, Editor won't see it in the other chat's history.
+
+## What you get
+
+The eight profiles have generic names. No role requires a particular model or provider. If you want one starting point, try Operations. It can ask Builder, Editor or Research directly. Household and Voice answer independently. The [route diagram](ARCHITECTURE.md) shows every connection.
+
+| Question | In my own setup | In this download |
+| --- | --- | --- |
+| [What will it remember tomorrow?](guides/memory.md) | Project notes and lookup of earlier editorial jobs | Separate homes, a fresh chat per handoff and a sample project note |
+| [What actually enforces a rule?](guides/permissions.md) | Workflow reminders, owner checks and a separate publishing tool | Role instructions, tool lists and a plugin that checks the destination |
+| [How does Builder verify a fix?](guides/engineering.md) | A separate coding tool with job records and project-specific checks | A verification skill and a reproducible installer exercise. No automatic project scheduler |
+| [Why is a reply slow?](guides/performance.md) | Direct requests for simple edits and status checks for longer jobs | Synchronous calls and a timing exercise. No GPU scheduling |
+| [Can I talk to it through a speaker?](guides/voice.md) | A separate voice integration with Home Assistant | A text profile for short spoken answers. No connected devices |
+
+I left out private conversations, memories, accounts and production connectors. The [sample briefs](examples/briefs.md) use fictional data. Start with the offline checks below or [run a real handoff](#run-a-real-handoff).
 
 ## Try it without an account
 

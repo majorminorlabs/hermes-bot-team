@@ -15,6 +15,10 @@ flowchart LR
 
 Arrows represent allowed requests. Replies follow the same path back. Household and Voice work independently.
 
+Only profiles with outgoing arrows get the handoff plugin. An arrow lets the sender ask for work. It doesn't grant access to the sender's chat or force the model to delegate.
+
+For the differences between this code and my private integrations, see [memory](guides/memory.md), [permissions](guides/permissions.md), [engineering](guides/engineering.md), [performance](guides/performance.md) and [voice](guides/voice.md).
+
 ## One conversation, separate work
 
 1. The requesting agent picks a recipient and writes a self-contained brief. Role prompts ask Operations and Builder to use Editor for writing and graphics. Routing is model-directed. The plugin validates the destination when called.
