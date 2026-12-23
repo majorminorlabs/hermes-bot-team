@@ -57,6 +57,11 @@ print(Path(os.environ['HERMES_HOME']).name + ' received ' + sys.stdin.read())
     for role in team.ROLES:
         profile = home / 'profiles' / role
         assert (profile / 'SOUL.md').stat().st_size > 200
+        settings = (profile / 'config.yaml').read_text().splitlines()
+        for line in settings:
+            key = line.strip().split(':', 1)[0]
+            assert key not in {'model', 'provider', 'base_url', 'reasoning_effort',
+                               'fallback_providers', 'model_aliases'}, key
         plugin = profile / 'plugins/team_handoff/__init__.py'
         assert plugin.exists() == (role in team.ROUTES)
         if plugin.exists():

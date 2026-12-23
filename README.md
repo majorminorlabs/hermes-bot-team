@@ -28,7 +28,7 @@ HERMES_HOME="$team/profiles/operations" hermes config show
 
 Save the printed path for later. For a lasting installation, choose a new folder outside this checkout instead. The installer refuses existing destinations. Confirm that the configuration path printed by Hermes points inside your new team.
 
-Configure the two participants in the same shell. Repeat the model step for each other profile you intend to use.
+Choose any compatible model for each profile. You can use the same one across the team. Configure the two participants in the same shell and repeat this step for other profiles as needed.
 
 ```sh
 HERMES_HOME="$team/profiles/operations" hermes model
