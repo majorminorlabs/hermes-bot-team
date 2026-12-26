@@ -2,6 +2,8 @@
 
 Suppose Business asks Builder to fix an inventory report. There are two separate questions. Can Business send that request? Can Builder change the live inventory?
 
+For a working example of ending the current turn at the first tool request, see [Immediate approval-turn termination](approval-stop.md). This optional CLI plugin runs only when you start a guarded turn.
+
 ## My setup
 
 My private adapters check the requesting chat and owner before accepting certain jobs. An editorial hook also reminds the coordinating and engineering profiles to send writing and artwork to Editor. That reminder can be ignored. My publishing tool checks the owner's instruction and the eligible content separately. A draft request alone doesn't authorize publication.

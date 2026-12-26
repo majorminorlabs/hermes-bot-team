@@ -26,7 +26,7 @@ ROUTES = {
 }
 
 
-def install(root):
+def install(root, approval_stop=False):
     if root.exists() or root.is_symlink():
         raise ValueError('Choose a new directory. Existing homes are never merged.')
     root.mkdir(parents=True, mode=0o700)
@@ -38,14 +38,23 @@ def install(root):
         (home / skill).parent.mkdir(parents=True)
         shutil.copyfile(HERE / skill, home / skill)
         config = (HERE / 'config.yaml').read_text()
+        enabled = []
+        if approval_stop:
+            plugin = Path('plugins/approval_stop')
+            (home / plugin).mkdir(parents=True)
+            for name in ('__init__.py', 'plugin.yaml'):
+                shutil.copyfile(HERE / plugin / name, home / plugin / name)
+            enabled.append('approval_stop')
         if role in ROUTES:
             plugin = Path('plugins/team_handoff')
             (home / plugin).mkdir(parents=True)
             for name in ('__init__.py', 'plugin.yaml'):
                 shutil.copyfile(HERE / plugin / name, home / plugin / name)
             (home / plugin / 'routes.json').write_text(json.dumps({role: ROUTES[role]}))
-            config += '\nplugins:\n  enabled: [team_handoff]\n'
+            enabled.append('team_handoff')
             tools += ',team_handoff'
+        if enabled:
+            config += '\nplugins:\n  enabled: [' + ', '.join(enabled) + ']\n'
         config += '\nplatform_toolsets:\n'
         for surface in ('cli', 'desktop', 'tui'):
             config += f'  {surface}: [{tools.replace(",", ", ")}]\n'
@@ -55,7 +64,9 @@ def install(root):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest='action', required=True)
-    commands.add_parser('install').add_argument('home', type=Path)
+    installer = commands.add_parser('install')
+    installer.add_argument('home', type=Path)
+    installer.add_argument('--approval-stop', action='store_true')
     commands.add_parser('routes')
     ask = commands.add_parser('ask')
     ask.add_argument('home', type=Path)
@@ -69,7 +80,7 @@ def main():
             print(role, '->', ', '.join(ROUTES.get(role, ())) or 'direct reply')
         return
     if args.action == 'install':
-        install(args.home.expanduser().absolute())
+        install(args.home.expanduser().absolute(), args.approval_stop)
         print('Created eight profiles. Complete your local Hermes setup before chatting.')
         return
     prompt = sys.stdin.read()

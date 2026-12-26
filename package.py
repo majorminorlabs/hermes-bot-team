@@ -10,7 +10,7 @@ if len(sys.argv) != 2:
 out = Path(sys.argv[1])
 files = [line[2:] for line in (root / '.gitignore').read_text().splitlines()
          if line.startswith('!/')]
-if len(set(files)) != 27 or len(files) != 27:
+if len(set(files)) != 31 or len(files) != 31:
     sys.exit('Unexpected distribution manifest. Review .gitignore and package.py.')
 sources = {}
 for name in sorted(files):

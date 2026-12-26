@@ -1,0 +1,4 @@
+name: approval_stop
+version: "1.0.0"
+kind: standalone
+description: End a guarded CLI turn before dispatch and review one action locally.

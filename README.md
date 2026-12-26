@@ -4,6 +4,12 @@ Eight local [Hermes Agent](https://github.com/NousResearch/hermes-agent) profile
 
 I use this pattern when I'm already talking to Builder and want Editor to write up what we just fixed. Builder sends a brief, Editor replies, and I stay in the original chat. If Builder leaves out a detail, Editor won't see it in the other chat's history.
 
+## Immediate approval-turn termination
+
+[Install and test the optional approval-stop plugin](guides/approval-stop.md). If an agent keeps trying other tools when you want it to wait, this gives you a separate CLI command that ends the turn before anything in the tool batch runs. You can inspect, approve once or deny the saved action. Normal chats stay unchanged.
+
+[Plugin code](plugins/approval_stop/__init__.py) · [Tests](tests/approval_stop.py)
+
 ## What you get
 
 The eight profiles have generic names. No role requires a particular model or provider. If you want one starting point, try Operations. It can ask Builder, Editor or Research directly. Household and Voice answer independently. The [route diagram](ARCHITECTURE.md) shows every connection.
@@ -25,6 +31,7 @@ Use Python 3.10 or newer on macOS or Linux. From the unpacked folder run
 ```sh
 python3 team.py routes
 python3 -B tests/check.py
+python3 -B tests/approval_stop.py
 ```
 
 The tests use temporary files and simulated replies. They need no API keys, network calls or third-party Python packages.

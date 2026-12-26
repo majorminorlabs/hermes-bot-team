@@ -28,3 +28,7 @@
 !/guides/engineering.md
 !/guides/performance.md
 !/guides/voice.md
+!/plugins/approval_stop/plugin.yaml
+!/plugins/approval_stop/__init__.py
+!/guides/approval-stop.md
+!/tests/approval_stop.py
